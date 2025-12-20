@@ -1,7 +1,6 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-
 import { CreateBookCategoryDto } from './dto/create-book-category.dto';
 import { UpdateBookCategoryDto } from './dto/update-book-category.dto';
 import { BookCategory } from './entities/book-category.entity';
@@ -16,15 +15,14 @@ export class BookCategoryService implements OnModuleInit {
   async onModuleInit() {
     const count = await this.repo.count();
     if (count === 0) {
-        console.log('Seeding Book Categories...');
-        await this.repo.save([
-           { name: 'Fiction', description: 'Stories and novels' },
-           { name: 'Technology', description: 'Computers and engineering' },
-           { name: 'History', description: 'Past events' }
-        ]);
+      console.log('Seeding Book Categories...');
+      await this.repo.save([
+        { name: 'Fiction', description: 'Stories and novels' },
+        { name: 'Technology', description: 'Computers and engineering' },
+        { name: 'History', description: 'Past events' }
+      ]);
     }
-}
-
+  } // เพิ่มปีกกาปิดที่หายไปตรงนี้
 
   create(createBookCategoryDto: CreateBookCategoryDto) {
     return this.repo.save(createBookCategoryDto);

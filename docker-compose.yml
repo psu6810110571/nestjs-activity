@@ -1,16 +1,16 @@
 services:
   db:
     image: postgres:14-alpine
-    container_name: bookstore_db
+    container_name: bookstore_new_db
     restart: always
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: password123
+      POSTGRES_USER: user_nest
+      POSTGRES_PASSWORD: pass_nest_99
       POSTGRES_DB: bookstore_dev
     ports:
-      - '5432:5432'
+      - '5444:5432'
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - pg_data_new:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  pg_data_new:
